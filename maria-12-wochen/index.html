@@ -285,7 +285,7 @@ function schlaegeFinden(p){const d=p.getChannelData(0),sr=p.sampleRate,f=Math.fl
  const z=i*0.02;if(e[i]>sn*1.38&&e[i]>0.05&&z-letzt>0.23){t.push(z);letzt=z}}return t}
 function spielen(n,staerke){const c=tonGeraet(),b=puffer[n];if(!c||!b||tonAus)return false;if(c.state==='suspended')c.resume();
  const q=c.createBufferSource();q.buffer=b.p;const g=c.createGain();g.gain.value=LAUT;q.connect(g);g.connect(c.destination);q.start(0);quellen.push(q);
- b.schlaege.forEach(z=>schlagTimer.push(setTimeout(()=>konfetti(staerke),z*1000)));document.getElementById('ton').hidden=false;return true}
+ b.schlaege.forEach(z=>schlagTimer.push(setTimeout(()=>konfetti(staerke),z*1000)));if(n==='schluss')schlagTimer.push(setTimeout(()=>konfetti(36),3900));/* finaler Klatscher bei 101,9 s */document.getElementById('ton').hidden=false;return true}
 function stille(){quellen.forEach(q=>{try{q.stop()}catch(e){}});quellen=[];schlagTimer.forEach(clearTimeout);schlagTimer=[]}
 function musikStart(){const c=tonGeraet();if(c&&c.state==='suspended')c.resume();stille();if(!spielen('anfang',5))konfetti(24)}
 function tonUmschalten(){tonAus=!tonAus;document.getElementById('ton').classList.toggle('aus',tonAus);if(tonAus)stille()}
