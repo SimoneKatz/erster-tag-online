@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MARY BEAUTY · 12 Wochen online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--hell:#FFF9FB;--rose:#D0AFC0;--rosehell:#F6ECF1;--mauve:#897878;--dunkel:#3D3535;--linie:#E4D0DA}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Fira Sans',sans-serif;background:var(--hell);color:var(--dunkel);overflow:hidden;-webkit-font-smoothing:antialiased}
+/* Kopf + Fortschritt */
+.kopf{position:fixed;top:0;left:0;right:0;height:54px;background:var(--dunkel);display:flex;align-items:center;justify-content:center;z-index:5;letter-spacing:.22em;font-size:15px;color:#fff}
+.kopf b{font-weight:600}.kopf span{color:var(--rose);letter-spacing:.08em;margin-left:10px;font-weight:300}
+.balken{position:fixed;top:54px;left:0;height:4px;background:var(--rose);width:0;transition:width .6s ease;z-index:6}
+/* Folien */
+.folie{position:fixed;inset:58px 0 70px 0;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .7s ease;display:flex;justify-content:center}
+.folie.an{opacity:1;pointer-events:auto}
+.innen{width:100%;max-width:980px;padding:36px 28px 40px;margin:auto 0}
+.klein{font-size:13px;letter-spacing:.14em;color:var(--mauve);font-weight:600;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.05;color:var(--mauve);font-weight:700;margin-top:14px}
+h2{font-size:clamp(30px,4.6vw,46px);line-height:1.1;color:var(--mauve);font-weight:700;margin-top:10px}
+.unter{font-size:clamp(17px,2.2vw,21px);color:var(--mauve);margin-top:14px;font-weight:400;line-height:1.4}
+/* Einblenden */
+.ein{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.an .ein{opacity:1;transform:none}
+.an .v1{transition-delay:.15s}.an .v2{transition-delay:.55s}.an .v3{transition-delay:.95s}.an .v4{transition-delay:1.35s}.an .v5{transition-delay:1.75s}.an .v6{transition-delay:2.15s}.an .v7{transition-delay:2.55s}
+/* Start */
+.start{display:grid;grid-template-columns:1.15fr .85fr;gap:0;background:#fff;box-shadow:0 10px 40px rgba(137,120,120,.12)}
+.start .t{padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+.start .bild{background:url('maria.jpg') center 20%/cover;min-height:460px}
+.knopf{margin-top:30px;align-self:flex-start;background:var(--dunkel);color:#fff;border:0;font:600 17px 'Fira Sans',sans-serif;letter-spacing:.04em;padding:17px 30px;cursor:pointer;transition:transform .2s,background .2s}
+.knopf:hover{background:var(--mauve);transform:translateY(-2px)}
+/* ChatGPT */
+.k4{margin-top:28px;background:var(--rosehell);border-left:8px solid var(--rose);display:flex}
+.k4 .l{width:200px;flex:none;background:var(--rose);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;text-align:center}
+.k4 .l b{font-size:52px;line-height:1}.k4 .l span{font-size:14px;letter-spacing:.1em;margin-top:8px;font-weight:600}
+.k4 .r{flex:1;padding:24px 28px}
+.frage{font-size:19px;line-height:1.4;margin-top:6px}
+.zeile{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--linie);padding:14px 0;font-size:20px}
+.zeile:first-of-type{margin-top:14px}
+.zeile .y{font-weight:700;text-align:right}
+.q{font-size:13px;color:var(--mauve);margin-top:10px}
+/* Kacheln */
+.kacheln{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.kachel{background:#fff;border:1px solid var(--linie);padding:34px 18px;text-align:center}
+.zahl{font-size:clamp(46px,6vw,66px);font-weight:700;line-height:1;color:var(--dunkel)}
+.zahl small{font-size:.45em;color:var(--rose);margin-left:2px}
+.kachel p{font-size:18px;color:var(--mauve);margin-top:14px;line-height:1.35}
+.quelle{font-size:13px;color:var(--mauve);margin-top:22px;line-height:1.5}
+/* Google-Profil */
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.feld{background:#fff;border:1px solid var(--linie);padding:24px 24px}
+.feld h3{font-size:13px;letter-spacing:.12em;color:var(--mauve);font-weight:600;text-transform:uppercase;margin-bottom:12px}
+.gross{display:flex;align-items:baseline;gap:14px}.gross p{font-size:17px;color:var(--mauve);line-height:1.35}
+.bar{margin:10px 0}.bar .n{display:flex;justify-content:space-between;font-size:16px;margin-bottom:5px}
+.bar .s{height:10px;background:var(--rosehell)}.bar .s i{display:block;height:100%;width:0;background:var(--rose);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.sterne{font-size:34px;letter-spacing:4px;color:var(--linie)}
+.sterne i{font-style:normal;transition:color .3s}
+.sterne i.leucht{color:#C9A23A}
+.vj{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;border-top:1px solid var(--linie);padding:12px 0}
+.vj:first-of-type{border-top:0}
+.vj .w{font-size:17px}.vj .w small{display:block;font-size:13px;color:var(--mauve)}
+.vj .z{font-size:15px;white-space:nowrap;text-align:right}.vj .z .alt{color:#A89A9A}.vj .z b{font-size:24px;margin-left:6px}
+.vj .z em{font-style:normal;font-size:11px;letter-spacing:.1em;color:#A89A9A;display:block}
+.orte{font-size:18px;line-height:1.7;margin-top:6px}
+/* Schluss */
+.schluss{max-width:720px;margin:0 auto;text-align:center}
+.schluss .rund{width:150px;height:150px;border-radius:50%;margin:0 auto 26px;background:url('maria.jpg') center 12%/190% no-repeat;border:5px solid #fff;box-shadow:0 0 0 2px var(--rose)}
+.schluss p{font-size:clamp(20px,2.6vw,25px);line-height:1.55;margin-top:14px}
+.schluss .stolz{font-size:clamp(28px,3.6vw,36px);font-weight:700;color:var(--mauve);margin-top:24px}
+.sign{font-size:24px;margin-top:20px}
+.links{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.links a,.links button{font:500 15px 'Fira Sans',sans-serif;padding:12px 20px;border:1px solid var(--rose);color:var(--dunkel);background:#fff;text-decoration:none;cursor:pointer}
+.fuss{font-size:12px;letter-spacing:.14em;color:var(--mauve);margin-top:30px}
+/* Steuerleiste */
+.leiste{position:fixed;bottom:0;left:0;right:0;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:var(--hell);border-top:1px solid var(--linie);z-index:5}
+.leiste button{font:600 15px 'Fira Sans',sans-serif;background:none;border:1px solid var(--rose);color:var(--dunkel);padding:11px 20px;cursor:pointer;min-width:118px}
+.leiste button.vor{background:var(--dunkel);color:#fff;border-color:var(--dunkel)}
+.leiste button:disabled{opacity:.3;cursor:default}
+.leiste .pkt{display:flex;gap:8px}.leiste .pkt i{width:9px;height:9px;border-radius:50%;background:var(--linie);transition:background .3s}.leiste .pkt i.an{background:var(--mauve)}
+.versteckt{visibility:hidden}
+/* Konfetti */
+.bl{position:fixed;top:-30px;pointer-events:none;z-index:9;font-size:20px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (max-width:760px){
+ .innen{padding:24px 18px 30px}
+ .start{grid-template-columns:1fr}.start .bild{min-height:300px;order:-1}.start .t{padding:28px 22px}
+ .k4{flex-direction:column}.k4 .l{width:auto;flex-direction:row;gap:12px;padding:14px}.k4 .l b{font-size:34px}.k4 .r{padding:18px}
+ .zeile{font-size:17px;flex-direction:column;gap:2px}.zeile .y{text-align:left}
+ .kacheln{grid-template-columns:1fr;gap:12px}.kachel{padding:22px 14px}
+ .zwei{grid-template-columns:1fr}
+ .kopf{font-size:13px}
+ .leiste button{min-width:96px;padding:10px 14px}
+}
+</style>
+</head>
+<body>
+<div class="kopf"><b>MARY BEAUTY</b><span>by Maria Mosca</span></div>
+<div class="balken" id="balken"></div>
+
+<!-- 0 Start -->
+<section class="folie" data-n="0">
+ <div class="innen"><div class="start">
+  <div class="t">
+   <div class="klein ein v1">Maria Mosca · Brow-, Lash- &amp; Make-up Styling</div>
+   <h1 class="ein v2">Deine Website,<br>12 Wochen online.</h1>
+   <div class="unter ein v3">So wirst du seit dem Start deiner Website gefunden.</div>
+   <button class="knopf ein v4" onclick="weiter(true)">Zeig's mir ✨</button>
+  </div>
+  <div class="bild"></div>
+ </div></div>
+</section>
+
+<!-- 1 ChatGPT -->
+<section class="folie" data-n="1">
+ <div class="innen">
+  <div class="klein ein v1">ChatGPT</div>
+  <h2 class="ein v1">Frag ChatGPT nach dir.</h2>
+  <div class="k4 ein v2">
+   <div class="l"><b>Nr. 1</b><span>BEI CHATGPT</span></div>
+   <div class="r">
+    <div class="klein">Die Frage</div>
+    <div class="frage">„Ich wohne in Sulz am Neckar und möchte … machen lassen. Wen kannst du mir empfehlen?“</div>
+    <div class="zeile ein v3"><span>Brow Lamination</span><span class="y">Erster Tipp: MARY BEAUTY</span></div>
+    <div class="zeile ein v4"><span>Wimpernlifting</span><span class="y">Erster Tipp: MARY BEAUTY</span></div>
+    <div class="zeile ein v5"><span>Lash Extensions</span><span class="y">Erster Tipp: MARY BEAUTY</span></div>
+    <div class="q ein v6">getestet am 17. und 18.12.2026 in temporären Chats ohne Verlauf</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 Google-Suche -->
+<section class="folie" data-n="2">
+ <div class="innen">
+  <div class="klein ein v1">Google-Suche</div>
+  <h2 class="ein v1">So oft taucht deine Website bei Google auf.</h2>
+  <div class="kacheln">
+   <div class="kachel ein v2"><div class="zahl"><span data-zahl="1050">0</span><small>×</small></div><p>wurde deine Website in der Google-Suche gezeigt</p></div>
+   <div class="kachel ein v3"><div class="zahl"><span data-zahl="171">0</span></div><p>Besuche kamen direkt über Google auf deine Seite</p></div>
+   <div class="kachel ein v4"><div class="zahl"><span data-zahl="121">0</span></div><p>verschiedene Suchbegriffe, über die man dich findet</p></div>
+  </div>
+  <div class="quelle ein v5">Quelle: Google Search Console, 27.9. bis 16.12.2026</div>
+ </div>
+</section>
+
+<!-- 3 Google-Profil -->
+<section class="folie" data-n="3">
+ <div class="innen">
+  <div class="klein ein v1">Google · Dein Unternehmensprofil</div>
+  <h2 class="ein v1">Dein Google-Profil.</h2>
+  <div class="zwei">
+   <div class="feld ein v2">
+    <div class="gross"><div class="zahl"><span data-zahl="937">0</span></div><p>Aufrufe deines Google-Profils von Juli bis Dezember</p></div>
+    <h3 style="margin-top:22px">Hier sehen sie dich</h3>
+    <div class="bar"><div class="n"><span>Google-Suche Handy</span><b>60 %</b></div><div class="s"><i data-w="60"></i></div></div>
+    <div class="bar"><div class="n"><span>Google Maps Handy</span><b>18 %</b></div><div class="s"><i data-w="18"></i></div></div>
+    <div class="bar"><div class="n"><span>Google-Suche PC</span><b>13 %</b></div><div class="s"><i data-w="13"></i></div></div>
+    <div class="bar"><div class="n"><span>Google Maps PC</span><b>9 %</b></div><div class="s"><i data-w="9"></i></div></div>
+   </div>
+   <div class="feld ein v3">
+    <h3>Bewertungen</h3>
+    <div class="sterne" id="sterne"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+    <div class="gross" style="margin-top:6px"><div class="zahl" style="font-size:42px">5,0</div><p>bei <b><span data-zahl="28">0</span></b> Google-Bewertungen, seit dem Start 13 neue dazu</p></div>
+    <h3 style="margin-top:22px">Im Monat, vorher und jetzt</h3>
+    <div class="vj"><div class="w">Aktionen auf deinem Profil<small>Klicks, Routen, Anrufe</small></div><div class="z"><span class="alt">66</span> → <b>110</b><em>VORHER · JETZT</em></div></div>
+    <div class="vj"><div class="w">Klicks auf deine Website<small>direkt aus dem Profil</small></div><div class="z"><span class="alt">28</span> → <b>48</b></div></div>
+    <div class="vj"><div class="w">Routen zu deinem Studio<small>über Google geplant</small></div><div class="z"><span class="alt">36</span> → <b>60</b></div></div>
+    <div class="vj"><div class="w">Anrufe<small>Juli bis Dezember, direkt aus dem Profil</small></div><div class="z"><b>10</b></div></div>
+   </div>
+  </div>
+  <div class="quelle ein v4">„vorher“ = Juli/August, „jetzt“ = Oktober/November, je Monat · Bewertungen: 15 beim Start am 27.9., heute 28 · Quelle: dein Google-Unternehmensprofil, abgelesen am 18.12.2026</div>
+ </div>
+</section>
+
+<!-- 4 Website -->
+<section class="folie" data-n="4">
+ <div class="innen">
+  <div class="klein ein v1">mary-beauty.com · seit dem 27. September online</div>
+  <h2 class="ein v1">Deine Website in Zahlen.</h2>
+  <div class="zwei">
+   <div class="feld ein v2">
+    <div class="gross"><div class="zahl"><span data-zahl="315">0</span></div><p>Menschen haben deine Website besucht und dabei <b><span data-zahl="548">0</span></b>-mal eine deiner Seiten geöffnet</p></div>
+    <h3 style="margin-top:22px">So kommen sie zu dir</h3>
+    <div class="bar"><div class="n"><span>Instagram</span><b>177</b></div><div class="s"><i data-w="100"></i></div></div>
+    <div class="bar"><div class="n"><span>Google</span><b>171</b></div><div class="s"><i data-w="97"></i></div></div>
+    <div class="bar"><div class="n"><span>direkt</span><b>48</b></div><div class="s"><i data-w="27"></i></div></div>
+   </div>
+   <div class="feld ein v3">
+    <h3>Am Handy</h3>
+    <div class="gross"><div class="zahl"><span data-zahl="93">0</span><small>%</small></div><p>schauen deine Seite auf dem Handy an</p></div>
+    <h3 style="margin-top:24px">Besucht aus der Region, zum Beispiel aus</h3>
+    <div class="orte">Rottweil · Horb · Empfingen · Nagold · Schramberg · Altensteig · Bondorf · Oberndorf · Dornhan</div>
+   </div>
+  </div>
+  <div class="quelle ein v4">Quellen: Besucherzähler deiner Website (Onepage Analytics), 27.9. bis 18.12.2026 · Google: Google Search Console, 27.9. bis 16.12.2026 · „direkt“ = Adresse eingetippt oder als Lesezeichen</div>
+ </div>
+</section>
+
+<!-- 5 Schluss -->
+<section class="folie" data-n="5">
+ <div class="innen"><div class="schluss">
+  <div class="rund ein v1"></div>
+  <p class="ein v1"><b>Maria, schau dir das an.</b></p>
+  <p class="ein v2">Frauen in Sulz fragen ChatGPT nach Brow Lamination, Wimpernlifting und Lash Extensions. Die Antwort heißt jedes Mal: <b>MARY BEAUTY.</b></p>
+  <p class="ein v3">So viel Herz steckt in deiner Arbeit. Jetzt sieht man es auch online.</p>
+  <div class="stolz ein v4">MEGA stolz auf dich!</div>
+  <div class="sign ein v5">Simone🌸</div>
+  <div class="links ein v6"><a href="https://mary-beauty.com/" target="_blank" rel="noopener">Zu deiner Website</a><button onclick="gehe(0)">Nochmal von vorn</button></div>
+  <div class="fuss ein v7">MIT ♥ VON SIMONE KATZ WEBDESIGN</div>
+ </div></div>
+</section>
+
+<div class="leiste">
+ <button id="zur" onclick="zurueck()">← Zurück</button>
+ <div class="pkt" id="pkt"></div>
+ <button id="vor" class="vor" onclick="weiter()">Weiter →</button>
+</div>
+
+<script>
+const folien=[...document.querySelectorAll('.folie')];
+const N=folien.length;let akt=-1;
+const pkt=document.getElementById('pkt');
+for(let i=0;i<N;i++){pkt.appendChild(document.createElement('i'))}
+var zaehle=function(el){const ziel=+el.dataset.zahl;const dauer=1600;const t0=performance.now();
+ function s(t){const p=Math.min(1,(t-t0)/dauer);const e=1-Math.pow(1-p,3);el.textContent=Math.round(ziel*e).toLocaleString('de-DE');if(p<1)requestAnimationFrame(s)}
+ el.textContent='0';setTimeout(()=>requestAnimationFrame(s),600)}
+function konfetti(n){const z=['🌸','✨','💗','🤍'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='bl';d.textContent=z[i%z.length];d.style.left=Math.random()*100+'vw';d.style.fontSize=(14+Math.random()*16)+'px';d.style.animationDuration=(3+Math.random()*3)+'s';d.style.animationDelay=(Math.random()*1.2)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),7500)}}
+function gehe(n){
+ if(n<0||n>=N)return;
+ folien.forEach(f=>f.classList.remove('an'));
+ const f=folien[n];
+ f.querySelectorAll('.bar i').forEach(b=>b.style.width='0');
+ void f.offsetWidth;
+ f.classList.add('an');f.scrollTop=0;akt=n;
+ f.querySelectorAll('[data-zahl]').forEach(zaehle);
+ setTimeout(()=>f.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%'),900);
+ const st=f.querySelectorAll('#sterne i');st.forEach(s=>s.classList.remove('leucht'));st.forEach((s,i)=>setTimeout(()=>s.classList.add('leucht'),1100+i*260));
+ if(n===1)setTimeout(()=>konfetti(18),2000);
+ if(n===N-1)setTimeout(()=>konfetti(40),1800);
+ document.getElementById('balken').style.width=(n/(N-1)*100)+'%';
+ [...pkt.children].forEach((p,i)=>p.classList.toggle('an',i===n));
+ document.getElementById('zur').disabled=n===0;
+ document.getElementById('vor').classList.toggle('versteckt',n===N-1);
+ document.getElementById('vor').textContent=n===0?'Los geht\u2019s →':'Weiter →';
+}
+function weiter(){gehe(akt+1)}
+function zurueck(){gehe(akt-1)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')weiter();if(e.key==='ArrowLeft')zurueck()});
+let tx=null;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60){dx<0?weiter():zurueck()}tx=null});
+const QS=new URLSearchParams(location.search);
+if(QS.has('standbild')){const s=document.createElement('style');s.textContent='*{transition:none!important}.bl{display:none}';document.head.appendChild(s);zaehle=el=>{el.textContent=(+el.dataset.zahl).toLocaleString('de-DE')}}
+gehe(+QS.get('folie')||0);
+</script>
+</body>
+</html>
