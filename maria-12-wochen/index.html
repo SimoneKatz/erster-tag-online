@@ -83,6 +83,26 @@ h2{font-size:clamp(30px,4.6vw,46px);line-height:1.1;color:var(--mauve);font-weig
 .leiste button:disabled{opacity:.3;cursor:default}
 .leiste .pkt{display:flex;gap:8px}.leiste .pkt i{width:9px;height:9px;border-radius:50%;background:var(--linie);transition:background .3s}.leiste .pkt i.an{background:var(--mauve)}
 .versteckt{visibility:hidden}
+.ton{position:absolute;right:14px;top:9px;width:36px;height:36px;border-radius:50%;border:1px solid #897878;background:none;color:#fff;font-size:17px;cursor:pointer}
+.ton.aus{opacity:.45;text-decoration:line-through}
+/* Deckblatt C */
+.folie.buehne{inset:0;z-index:20;background:#3D3535;color:#FFF9FB;display:block;overflow:hidden}
+.b-foto{position:absolute;right:0;top:0;bottom:0;width:62%;background:url('maria.jpg') center 18%/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
+.b-text{position:absolute;left:9%;top:50%;transform:translateY(-50%);max-width:560px}
+.b-k{font-size:14px;letter-spacing:.42em;color:#D0AFC0;font-weight:500}
+.b-h{font-size:clamp(46px,6.2vw,88px);font-weight:200;line-height:1.02;margin-top:30px;color:#FFF9FB}
+.b-h b{font-weight:600}
+.b-l{width:90px;height:1px;background:#D0AFC0;margin:34px 0}
+.b-p{font-size:clamp(18px,1.7vw,23px);font-weight:300;color:#E4D0DA;line-height:1.45}
+.b-knopf{margin-top:42px;background:#D0AFC0;color:#3D3535;border:0;font:600 16px 'Fira Sans',sans-serif;letter-spacing:.16em;padding:20px 38px;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .2s}
+.b-knopf:hover{background:#FFF9FB;transform:translateY(-2px)}
+.b-m{position:absolute;bottom:30px;left:9%;font-size:13px;letter-spacing:.2em;color:#897878}
+@media (max-width:760px){
+ .b-foto{width:100%;bottom:auto;height:58%;background-position:center 15%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+ .b-text{left:24px;right:24px;top:auto;bottom:70px;transform:none;max-width:none}
+ .b-k{font-size:12px}.b-h{margin-top:12px}.b-l{margin:18px 0}.b-knopf{margin-top:22px;padding:17px 22px;font-size:14px;width:100%}
+ .b-m{left:24px;bottom:24px;font-size:11px}
+}
 /* Konfetti */
 .bl{position:fixed;top:-30px;pointer-events:none;z-index:9;font-size:20px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
@@ -99,20 +119,20 @@ h2{font-size:clamp(30px,4.6vw,46px);line-height:1.1;color:var(--mauve);font-weig
 </style>
 </head>
 <body>
-<div class="kopf"><b>MARY BEAUTY</b><span>by Maria Mosca</span></div>
+<div class="kopf"><b>MARY BEAUTY</b><span>by Maria Mosca</span><button id="ton" class="ton" hidden onclick="tonUmschalten()" aria-label="Musik an oder aus">♪</button></div>
 <div class="balken" id="balken"></div>
 
-<!-- 0 Start -->
-<section class="folie" data-n="0">
- <div class="innen"><div class="start">
-  <div class="t">
-   <div class="klein ein v1">Maria Mosca · Brow-, Lash- &amp; Make-up Styling</div>
-   <h1 class="ein v2">Deine Website,<br>12 Wochen online.</h1>
-   <div class="unter ein v3">So wirst du seit dem Start deiner Website gefunden.</div>
-   <button class="knopf ein v4" onclick="weiter(true)">Zeig's mir ✨</button>
-  </div>
-  <div class="bild"></div>
- </div></div>
+<!-- 0 Start (Deckblatt C Foto-Bühne, Simone 18.12.) -->
+<section class="folie buehne" data-n="0">
+ <div class="b-foto"></div>
+ <div class="b-text">
+  <div class="b-k ein v1">FÜR MARIA</div>
+  <h1 class="b-h ein v2">Deine ersten<br><b>12 Wochen</b><br>online.</h1>
+  <div class="b-l ein v3"></div>
+  <p class="b-p ein v3">ChatGPT empfiehlt dich. Google zeigt dich. Schau selbst!</p>
+  <button class="b-knopf ein v4" onclick="musikStart();weiter()">Meine Entwicklung ansehen →</button>
+ </div>
+ <div class="b-m">SIMONE KATZ🌸 WEBDESIGN</div>
 </section>
 
 <!-- 1 ChatGPT -->
@@ -240,8 +260,8 @@ function gehe(n){
  f.querySelectorAll('[data-zahl]').forEach(zaehle);
  setTimeout(()=>f.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%'),900);
  const st=f.querySelectorAll('#sterne i');st.forEach(s=>s.classList.remove('leucht'));st.forEach((s,i)=>setTimeout(()=>s.classList.add('leucht'),1100+i*260));
- if(n===1)setTimeout(()=>konfetti(18),2000);
- if(n===N-1)setTimeout(()=>konfetti(40),1800);
+ if(n===1&&!quellen.length)setTimeout(()=>konfetti(18),2000);
+ if(n===N-1){stille();if(!spielen('schluss',8))setTimeout(()=>konfetti(40),1800)}
  document.getElementById('balken').style.width=(n/(N-1)*100)+'%';
  [...pkt.children].forEach((p,i)=>p.classList.toggle('an',i===n));
  document.getElementById('zur').disabled=n===0;
@@ -253,6 +273,23 @@ function zurueck(){gehe(akt-1)}
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')weiter();if(e.key==='ArrowLeft')zurueck()});
 let tx=null;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 document.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60){dx<0?weiter():zurueck()}tx=null});
+
+/* Musik Stomp wie 27.9. (Simone 18.12.): Anfang beim Klick, Schluss-Klatscher auf der letzten Folie.
+   Auf jeden Schlag ein Kirschblueten-Stoss (Simones Regel 19.9.: Klatscher nur mit sichtbarem Moment). */
+const LAUT=0.5;let ctx=null,puffer={},quellen=[],tonAus=false,schlagTimer=[];
+function tonGeraet(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(C)ctx=new C()}return ctx}
+function laden(n,datei){const c=tonGeraet();if(!c||!window.fetch)return;fetch(datei).then(r=>r.arrayBuffer()).then(d=>c.decodeAudioData(d,p=>{puffer[n]={p,schlaege:schlaegeFinden(p)}},()=>{})).catch(()=>{})}
+function schlaegeFinden(p){const d=p.getChannelData(0),sr=p.sampleRate,f=Math.floor(sr*0.02),e=[];
+ for(let i=0;i+f<d.length;i+=f){let s=0;for(let j=i;j<i+f;j++)s+=d[j]*d[j];e.push(Math.sqrt(s/f))}
+ const t=[];let letzt=-1;for(let i=14;i<e.length;i++){let sn=0;const a=Math.max(0,i-48);for(let k=a;k<i;k++)sn+=e[k];sn/=(i-a);
+ const z=i*0.02;if(e[i]>sn*1.38&&e[i]>0.05&&z-letzt>0.23){t.push(z);letzt=z}}return t}
+function spielen(n,staerke){const c=tonGeraet(),b=puffer[n];if(!c||!b||tonAus)return false;if(c.state==='suspended')c.resume();
+ const q=c.createBufferSource();q.buffer=b.p;const g=c.createGain();g.gain.value=LAUT;q.connect(g);g.connect(c.destination);q.start(0);quellen.push(q);
+ b.schlaege.forEach(z=>schlagTimer.push(setTimeout(()=>konfetti(staerke),z*1000)));document.getElementById('ton').hidden=false;return true}
+function stille(){quellen.forEach(q=>{try{q.stop()}catch(e){}});quellen=[];schlagTimer.forEach(clearTimeout);schlagTimer=[]}
+function musikStart(){const c=tonGeraet();if(c&&c.state==='suspended')c.resume();stille();if(!spielen('anfang',5))konfetti(24)}
+function tonUmschalten(){tonAus=!tonAus;document.getElementById('ton').classList.toggle('aus',tonAus);if(tonAus)stille()}
+laden('anfang','musik-anfang.mp3');laden('schluss','musik-schluss.mp3');
 const QS=new URLSearchParams(location.search);
 if(QS.has('standbild')){const s=document.createElement('style');s.textContent='*{transition:none!important}.bl{display:none}';document.head.appendChild(s);zaehle=el=>{el.textContent=(+el.dataset.zahl).toLocaleString('de-DE')}}
 gehe(+QS.get('folie')||0);
