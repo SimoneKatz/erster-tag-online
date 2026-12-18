@@ -168,15 +168,15 @@ h2{font-size:clamp(30px,4.6vw,46px);line-height:1.1;color:var(--mauve);font-weig
 </section>
 
 <!-- 2 Google-Suche -->
-<section class="folie" data-n="2"><style>.zl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin-top:22px;font-size:16px;color:var(--dunkel)}.zl b{display:block;font-size:20px}.zl small{display:block;font-size:12px;letter-spacing:.12em;color:var(--mauve);text-transform:uppercase;font-weight:600}.zl .r{text-align:right}.zl i{height:6px;background:var(--rose);position:relative}.zl i:before,.zl i:after{content:"";position:absolute;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--dunkel)}.zl i:before{left:-2px}.zl i:after{right:-2px}@media(max-width:760px){.zl b{font-size:16px}.zl{gap:8px}}</style>
+<section class="folie" data-n="2"><style>.zl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin-top:22px;font-size:16px;color:var(--dunkel)}.zl b{display:block;font-size:20px}.zl small{display:block;font-size:12px;letter-spacing:.12em;color:var(--mauve);text-transform:uppercase;font-weight:600}.zl .r{text-align:right}.zl i{height:6px;background:rgba(208,175,192,.28);position:relative;border-radius:3px}.zl i u{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--rose);border-radius:3px}.zl i:before,.zl i u:after{content:"";position:absolute;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--dunkel)}.zl i:before{left:-2px;z-index:1}.zl i u:after{right:-2px}.an .zl i u{animation:zlf 1.5s cubic-bezier(.45,0,.25,1) .5s both}@keyframes zlf{from{width:0}to{width:100%}}@media(max-width:760px){.zl b{font-size:16px}.zl{gap:8px}}</style>
  <div class="innen">
   <div class="klein ein v1">Google-Suche</div>
   <h2 class="ein v1">So oft taucht deine Website bei Google auf.</h2>
-  <div class="zl ein v1"><div><small>Livegang</small><b>27.9.2026</b></div><i></i><div class="r"><small>gemessen bis</small><b>16.12.2026</b></div></div>
+  <div class="zl ein v1"><div><small>Livegang</small><b>27.9.2026</b></div><i><u></u></i><div class="r"><small>gemessen bis</small><b>16.12.2026</b></div></div>
   <div class="kacheln">
-   <div class="kachel ein v2"><div class="zahl"><span data-zahl="1050">0</span><small>×</small></div><p>wurde deine Website in der Google-Suche gezeigt</p></div>
-   <div class="kachel ein v3"><div class="zahl"><span data-zahl="171">0</span></div><p>Besuche kamen direkt über Google auf deine Seite</p></div>
-   <div class="kachel ein v4"><div class="zahl"><span data-zahl="121">0</span></div><p>verschiedene Suchbegriffe, über die man dich findet</p></div>
+   <div class="kachel ein v2"><div class="zahl"><span data-zahl="1050" data-verz="2000">0</span><small>×</small></div><p>wurde deine Website in der Google-Suche gezeigt</p></div>
+   <div class="kachel ein v3"><div class="zahl"><span data-zahl="171" data-verz="2000">0</span></div><p>Besuche kamen direkt über Google auf deine Seite</p></div>
+   <div class="kachel ein v4"><div class="zahl"><span data-zahl="121" data-verz="2000">0</span></div><p>verschiedene Suchbegriffe, über die man dich findet</p></div>
   </div>
   <div class="quelle ein v5">Quelle: Google Search Console</div>
  </div>
@@ -260,9 +260,9 @@ const folien=[...document.querySelectorAll('.folie')];
 const N=folien.length;let akt=-1;
 const pkt=document.getElementById('pkt');
 for(let i=0;i<N;i++){pkt.appendChild(document.createElement('i'))}
-var zaehle=function(el){const ziel=+el.dataset.zahl;const dauer=1600;const t0=performance.now();
+var zaehle=function(el){const ziel=+el.dataset.zahl;const dauer=1600;let t0=performance.now();
  function s(t){const p=Math.min(1,(t-t0)/dauer);const e=1-Math.pow(1-p,3);el.textContent=Math.round(ziel*e).toLocaleString('de-DE');if(p<1)requestAnimationFrame(s)}
- el.textContent='0';setTimeout(()=>requestAnimationFrame(s),600)}
+ el.textContent='0';const v=+(el.dataset.verz||0);v?setTimeout(()=>{t0=performance.now();requestAnimationFrame(s)},v):setTimeout(()=>requestAnimationFrame(s),600)}
 function konfetti(n){const z=['🌸','✨','💗','🤍'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='bl';d.textContent=z[i%z.length];d.style.left=Math.random()*100+'vw';d.style.fontSize=(14+Math.random()*16)+'px';d.style.animationDuration=(3+Math.random()*3)+'s';d.style.animationDelay=(Math.random()*1.2)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),7500)}}
 function gehe(n){
  if(n<0||n>=N)return;
