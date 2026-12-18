@@ -139,21 +139,30 @@ h2{font-size:clamp(30px,4.6vw,46px);line-height:1.1;color:var(--mauve);font-weig
 </section>
 
 <!-- 1 ChatGPT -->
-<section class="folie" data-n="1">
+<section class="folie" data-n="1"><style>
+.fx{margin-top:18px;background:#fff;border-left:6px solid var(--rose);padding:16px 22px;font-size:20px;line-height:1.45}
+.fx b{font-weight:600;background:var(--rosehell);padding:0 2px}
+.ax{margin-top:22px}
+.dk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+.dk>div{background:var(--rose);text-align:center;padding:22px 14px 0;display:flex;flex-direction:column}
+.dk h4{font-size:18px;font-weight:600;letter-spacing:.04em}
+.dk .nr{font-size:clamp(56px,7vw,80px);font-weight:700;line-height:1;margin:12px 0 8px}
+.dk .mb{margin:auto -14px 0;background:var(--dunkel);color:#fff;padding:12px;font-weight:700;letter-spacing:.14em;font-size:16px}
+@media (max-width:760px){.fx{font-size:16px;padding:12px 16px}.dk{grid-template-columns:1fr;gap:10px}
+.dk>div{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;padding:0;text-align:left;align-items:center}
+.dk .nr{grid-row:1/3;font-size:40px;margin:0;padding:12px 16px}.dk h4{padding:10px 14px 2px;font-size:16px}.dk .mb{margin:0;padding:6px 14px 10px;background:none;color:var(--dunkel);font-size:15px}}
+</style>
  <div class="innen">
   <div class="klein ein v1">ChatGPT</div>
-  <h2 class="ein v1">Frag ChatGPT nach dir.</h2>
-  <div class="k4 ein v2">
-   <div class="l"><b>Nr. 1</b><span>BEI CHATGPT</span></div>
-   <div class="r">
-    <div class="klein">Die Frage</div>
-    <div class="frage">„Ich wohne in Sulz am Neckar und möchte … machen lassen. Wen kannst du mir empfehlen?“</div>
-    <div class="zeile ein v3"><span>Brow Lamination</span><span class="y">Erster Tipp: MARY BEAUTY</span></div>
-    <div class="zeile ein v4"><span>Wimpernlifting</span><span class="y">Erster Tipp: MARY BEAUTY</span></div>
-    <div class="zeile ein v5"><span>Lash Extensions</span><span class="y">Erster Tipp: MARY BEAUTY</span></div>
-    <div class="q ein v6">getestet am 17. und 18.12.2026 in temporären Chats ohne Verlauf</div>
-   </div>
+  <h2 class="ein v1">Frage an ChatGPT</h2>
+  <div class="fx ein v2">„Ich wohne in Sulz am Neckar und möchte <b>Brow Lamination</b>, <b>Wimpernlifting</b> oder <b>Lash Extensions</b> machen lassen. Wen kannst du mir empfehlen?“</div>
+  <div class="klein ax ein v3">Die Antwort von ChatGPT</div>
+  <div class="dk">
+   <div class="ein v3"><h4>Brow Lamination</h4><div class="nr">Nr. 1</div><div class="mb">MARY BEAUTY</div></div>
+   <div class="ein v4"><h4>Wimpernlifting</h4><div class="nr">Nr. 1</div><div class="mb">MARY BEAUTY</div></div>
+   <div class="ein v5"><h4>Lash Extensions</h4><div class="nr">Nr. 1</div><div class="mb">MARY BEAUTY</div></div>
   </div>
+  <div class="q ein v6">getestet am 17. und 18.12.2026 in ChatGPT, temporärer Chat ohne Verlauf</div>
  </div>
 </section>
 
